@@ -1,0 +1,42 @@
+{
+  "test_name": "KFT (Kidney Function Test)",
+  "code": "kft",
+  "parameters": [
+    {
+      "name": "Blood Urea",
+      "unit": "mg/dL",
+      "normal_min": 15.0,
+      "normal_max": 45.0
+    },
+    {
+      "name": "Serum Creatinine",
+      "unit": "mg/dL",
+      "normal_min": 0.6,
+      "normal_max": 1.2
+    },
+    {
+      "name": "Serum Uric Acid",
+      "unit": "mg/dL",
+      "normal_min": 3.5,
+      "normal_max": 7.2
+    },
+    {
+      "name": "Sodium",
+      "unit": "mEq/L",
+      "normal_min": 135.0,
+      "normal_max": 145.0
+    },
+    {
+      "name": "Potassium",
+      "unit": "mEq/L",
+      "normal_min": 3.5,
+      "normal_max": 5.1
+    },
+    {
+      "name": "Chloride",
+      "unit": "mEq/L",
+      "normal_min": 96.0,
+      "normal_max": 106.0
+    }
+  ]
+}

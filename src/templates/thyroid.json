@@ -1,0 +1,24 @@
+{
+  "test_name": "Thyroid Profile",
+  "code": "thyroid",
+  "parameters": [
+    {
+      "name": "Total Triiodothyronine (T3)",
+      "unit": "ng/dL",
+      "normal_min": 80.0,
+      "normal_max": 200.0
+    },
+    {
+      "name": "Total Thyroxine (T4)",
+      "unit": "mcg/dL",
+      "normal_min": 5.0,
+      "normal_max": 12.0
+    },
+    {
+      "name": "Thyroid Stimulating Hormone (TSH)",
+      "unit": "uIU/mL",
+      "normal_min": 0.45,
+      "normal_max": 4.5
+    }
+  ]
+}

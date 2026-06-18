@@ -1,0 +1,106 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 1. Lab Staff Users (Single login role: Lab Staff)
+model StaffUser {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String   // Hashed password
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("staff_users")
+}
+
+// 2. Patients
+model Patient {
+  id              String   @id @default(uuid())
+  name            String
+  age             Int
+  gender          String   // e.g., Male, Female, Other
+  phone           String
+  email           String?
+  address         String?
+  referringDoctor String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  reports         Report[]
+
+  @@map("patients")
+}
+
+// 3. Test Templates (static definitions like CBC, LFT)
+model Test {
+  id         String          @id @default(uuid())
+  name       String          @unique // e.g., "CBC (Complete Blood Count)"
+  code       String          @unique // e.g., "cbc"
+  category   String          @default("BIOCHEMICAL") // BIOCHEMICAL, HAEMATOLOGY, SEROLOGY, THYROID, URINE, STOOL
+  parameters TestParameter[]
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+
+  @@map("tests")
+}
+
+// 4. Test Parameters Templates (associated with each Test template)
+model TestParameter {
+  id             String   @id @default(uuid())
+  testId         String
+  test           Test     @relation(fields: [testId], references: [id], onDelete: Cascade)
+  name           String   // e.g., "Hemoglobin"
+  type           String   @default("number") // number, dropdown, text, checkbox, multicolumn
+  options        String?  // JSON string or comma-separated values (for dropdown)
+  columns        String?  // JSON string or comma-separated values (for multicolumn)
+  unit           String   // e.g., "g/dL"
+  normalMin      Float?   // e.g., 12.0
+  normalMax      Float?   // e.g., 16.0
+  normalRangeStr String?  // Optional text range if float is not applicable
+  rules          String?  // Advanced conditional ranges (JSON string, e.g. for gender, age, cycle phases)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("test_parameters")
+}
+
+// 5. Patient Diagnostic Reports
+model Report {
+  id             String         @id @default(uuid())
+  patientId      String
+  patient        Patient        @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  sampleId       String?        // e.g., "S789234"
+  collectionDate DateTime       @default(now())
+  pdfUrl         String?        // Supabase public URL or Local fallback URL
+  status         String         @default("DRAFT") // DRAFT, COMPLETED, SENT
+  emailSentAt    DateTime?
+  aiSummary      String?        // AI generated short summary
+  results        ReportResult[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@map("reports")
+}
+
+// 6. Report Parameter Values (filled by lab assistants)
+model ReportResult {
+  id             String   @id @default(uuid())
+  reportId       String
+  report         Report   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  testName       String   // Cached test template name, e.g., "CBC"
+  parameterName  String   // e.g., "Hemoglobin"
+  value          String   // Entered value, e.g., "14.2"
+  unit           String   // e.g., "g/dL"
+  normalMin      Float?
+  normalMax      Float?
+  flag           String   // LOW, HIGH, NORMAL
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("report_results")
+}

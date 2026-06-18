@@ -1,0 +1,60 @@
+{
+  "test_name": "LFT (Liver Function Test)",
+  "code": "lft",
+  "parameters": [
+    {
+      "name": "Total Bilirubin",
+      "unit": "mg/dL",
+      "normal_min": 0.2,
+      "normal_max": 1.2
+    },
+    {
+      "name": "Direct Bilirubin",
+      "unit": "mg/dL",
+      "normal_min": 0.0,
+      "normal_max": 0.3
+    },
+    {
+      "name": "Indirect Bilirubin",
+      "unit": "mg/dL",
+      "normal_min": 0.1,
+      "normal_max": 0.8
+    },
+    {
+      "name": "SGOT (AST)",
+      "unit": "U/L",
+      "normal_min": 5.0,
+      "normal_max": 40.0
+    },
+    {
+      "name": "SGPT (ALT)",
+      "unit": "U/L",
+      "normal_min": 7.0,
+      "normal_max": 56.0
+    },
+    {
+      "name": "Alkaline Phosphatase (ALP)",
+      "unit": "U/L",
+      "normal_min": 44.0,
+      "normal_max": 147.0
+    },
+    {
+      "name": "Total Protein",
+      "unit": "g/dL",
+      "normal_min": 6.0,
+      "normal_max": 8.3
+    },
+    {
+      "name": "Albumin",
+      "unit": "g/dL",
+      "normal_min": 3.5,
+      "normal_max": 5.0
+    },
+    {
+      "name": "Globulin",
+      "unit": "g/dL",
+      "normal_min": 2.0,
+      "normal_max": 3.5
+    }
+  ]
+}

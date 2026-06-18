@@ -1,0 +1,36 @@
+{
+  "test_name": "Lipid Profile",
+  "code": "lipid",
+  "parameters": [
+    {
+      "name": "Total Cholesterol",
+      "unit": "mg/dL",
+      "normal_min": 100.0,
+      "normal_max": 200.0
+    },
+    {
+      "name": "Triglycerides",
+      "unit": "mg/dL",
+      "normal_min": 50.0,
+      "normal_max": 150.0
+    },
+    {
+      "name": "HDL Cholesterol",
+      "unit": "mg/dL",
+      "normal_min": 40.0,
+      "normal_max": 60.0
+    },
+    {
+      "name": "LDL Cholesterol",
+      "unit": "mg/dL",
+      "normal_min": 50.0,
+      "normal_max": 130.0
+    },
+    {
+      "name": "VLDL Cholesterol",
+      "unit": "mg/dL",
+      "normal_min": 5.0,
+      "normal_max": 40.0
+    }
+  ]
+}
